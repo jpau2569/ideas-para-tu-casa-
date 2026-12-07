@@ -1,0 +1,3 @@
+Ideas para tu casa — PWA
+Subir la carpeta entera a cualquier hosting con HTTPS (Vercel, VPS, subcarpeta de tu web).
+Para añadir vídeos: mételos en v/ (mp4 + jpg con el mismo nombre) y añade una línea al array V de index.html.

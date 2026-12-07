@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ideas para tu casa</title>
+<meta name="theme-color" content="#0f1b29">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cercano y práctico, un asesor que enseña antes de vender
+   IDEA: el muestrario de una tienda de reformas: cada vídeo es una muestra que coges y miras
+   PICTURE: tira de vídeos verticales como móviles en una estantería de roble
+   COLOUR and TYPE: azul noche de las cabeceras de los vídeos, roble, blanco; Archivo + Inter
+   LAYOUT: cabecera con la tira, filtros, rejilla de fichas, bloque de llamada */
+:root{color-scheme:light dark;--bg:light-dark(#f7f5f1,#0b141f);--card:light-dark(#fff,#132233);--ink:light-dark(#0f1b29,#eef2f6);--mut:light-dark(#5a6573,#9fb0c2);--navy:#0f1b29;--oak:#c08a56;--line:light-dark(#e4ded5,#22344a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--oak);outline-offset:2px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--navy);color:#fff;padding-bottom:0;overflow:hidden}
+.brand{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;font-size:14px;color:#c9d3de}
+.brand b{color:#fff;font-weight:600}
+.hero h1{font-size:clamp(32px,5.4vw,52px);font-weight:800;margin:26px 0 12px;max-width:16ch}
+.hero p{max-width:56ch;color:#c9d3de;margin:0 0 26px;font-size:17px}
+.shelf{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 0;scrollbar-width:none}
+.shelf::-webkit-scrollbar{display:none}
+.phone{flex:none;width:clamp(128px,17vw,178px);aspect-ratio:9/16;border-radius:20px 20px 0 0;border:5px solid #243649;border-bottom:0;overflow:hidden;position:relative;scroll-snap-align:start;background:#1b2a3b;padding:0}
+.phone img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.phone:hover img{transform:scale(1.04)}
+.phone span{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 10px;background:linear-gradient(transparent,#0f1b29ee);font-size:13px;font-weight:600;text-align:left;color:#fff}
+.oak{height:16px;background:linear-gradient(#d39b63,#a8723f);box-shadow:0 6px 0 #7d5330}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div class="brand"><span><b>Pau Rodríguez</b></span><span>Vendemos y reformamos, para tu comodidad</span></div>
+    <h1>Buscamos soluciones e ideas para tu casa</h1>
+    <p>Vídeos cortos con lo que solemos proponer cuando nos llamas: cómo repartir el espacio, qué medidas no fallan, cocinas que dan más de sí y cómo enseñamos tu piso si lo vendes. Mira, guarda las que te gusten y lo hablamos.</p>
+    <div class="shelf" id="shelf" aria-label="Vídeos destacados"></div>
+  </div>
+</header>
+<div class="oak" aria-hidden="true"></div>
+
+<style>
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.chip{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:500}
+.chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--oak);border-color:var(--oak);color:#0f1b29}
+.count{margin-left:auto;color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:118px minmax(0,1fr)}
+.card .thumb{border:0;padding:0;background:#1b2a3b;position:relative;aspect-ratio:9/16}
+.card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.play{position:absolute;inset:auto auto 10px 10px;width:36px;height:36px;border-radius:50%;background:#fffffff0;display:grid;place-items:center}
+.body{padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px}
+.tag{font-size:13px;color:var(--oak);font-weight:600}
+.card h3{font-size:19px}
+.card p{margin:0;font-size:15px;color:var(--mut)}
+.row{margin-top:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--navy);color:#fff;font-weight:600}
+:root[data-theme=dark] .btn{background:var(--oak);color:#0f1b29}
+.fav{min-height:44px;min-width:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;line-height:1}
+.fav[aria-pressed=true]{color:#d0463b;border-color:#d0463b}
+.dur{font-size:13px;color:var(--mut);white-space:nowrap}
+.empty{padding:28px;border:1px dashed var(--line);border-radius:16px;color:var(--mut);text-align:center}
+</style>
+<main class="band">
+  <div class="wrap">
+    <h2 style="font-size:clamp(26px,3.4vw,36px);margin-bottom:16px">Ideas en vídeo</h2>
+    <div class="bar" id="bar" role="group" aria-label="Filtrar por tema"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<style>
+.call{background:var(--navy);color:#fff}
+.call .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.call h2{font-size:clamp(28px,4vw,42px)}
+.call p{color:#c9d3de}
+.steps{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;color:#dbe3ec}
+.steps b{width:34px;height:34px;border-radius:50%;background:var(--oak);color:#0f1b29;display:grid;place-items:center;font-family:Archivo}
+.form{background:#fff;color:#0f1b29;border-radius:18px;padding:20px;display:grid;gap:12px}
+.form label{font-size:14px;font-weight:600;display:grid;gap:6px}
+.form input,.form textarea{font:16px Inter,sans-serif;padding:12px;border:1px solid #d6d0c6;border-radius:10px;width:100%;color:#0f1b29;background:#fff}
+.form textarea{min-height:96px;resize:vertical}
+.tels{display:flex;gap:10px;flex-wrap:wrap}
+.tel{flex:1 1 160px;min-height:52px;border-radius:12px;background:var(--oak);color:#0f1b29;font-weight:700;display:grid;place-items:center;text-decoration:none;font-size:17px;white-space:nowrap}
+.msg{font-size:14px;color:#2f6b3a;min-height:1.4em;margin:0}
+.foot{font-size:13px;color:#9fb0c2;margin-top:26px}
+@media(max-width:760px){.call .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band call" id="llamar">
+  <div class="wrap">
+    <div>
+      <h2>¿Te encaja alguna idea? Llámanos y la aterrizamos en tu casa</h2>
+      <p>Así trabajamos cuando nos llamas:</p>
+      <ol class="steps">
+        <li><b>1</b><span>Nos cuentas qué te molesta de tu casa o qué quieres hacer con ella.</span></li>
+        <li><b>2</b><span>Miramos el plano o unas fotos y te proponemos soluciones e ideas concretas.</span></li>
+        <li><b>3</b><span>Si vendes, la presentamos como en los vídeos. Si reformas, te acompañamos.</span></li>
+      </ol>
+      <p class="foot">Lunes a viernes, 10:00–14:00 y 17:00–19:00.</p>
+    </div>
+    <form class="form" id="form">
+      <div class="tels">
+        <a class="tel" href="tel:+34672775721">672 77 57 21</a>
+        <a class="tel" href="tel:+34663263842">663 26 38 42</a>
+      </div>
+      <label for="nom">Tu nombre<input id="nom" autocomplete="name"></label>
+      <label for="idea">Qué buscas<textarea id="idea" placeholder="Ej.: cocina pequeña sin almacenaje, quiero abrirla al salón"></textarea></label>
+      <p style="margin:0;font-size:14px;color:#5a6573" id="favline"></p>
+      <button class="btn" type="submit">Copiar mi consulta</button>
+      <p class="msg" id="msg" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<style>
+.modal{position:fixed;inset:0;background:#05090e;display:none;overflow-y:auto;place-items:center;z-index:9;padding:16px}
+.modal.on{display:grid}
+.player{width:min(100%,420px);display:grid;gap:12px;color:#fff}
+.player video{width:100%;max-height:78vh;border-radius:16px;background:#000;display:block}
+.ph{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.ph h3{font-size:18px}
+.x{min-width:44px;min-height:44px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:22px}
+.nav{display:flex;gap:10px}
+.nav button{flex:1;min-height:44px;border-radius:12px;border:1px solid #ffffff44;background:transparent;color:#fff}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="player">
+    <div class="ph"><h3 id="mt"></h3><button class="x" id="close" aria-label="Cerrar">×</button></div>
+    <video id="vid" controls playsinline preload="metadata"></video>
+    <p id="mp" style="margin:0;color:#c9d3de;font-size:15px"></p>
+    <div class="nav"><button id="prev">← Anterior</button><button id="next">Siguiente →</button></div>
+  </div>
+</div>
+
+<script>
+{
+const V=[
+ {id:'distribucion',t:'Distribución: errores y aciertos',c:'Distribución',d:'1:28',p:'Comparamos plantas mal resueltas con su versión buena: paso libre en el salón, dormitorio con circulación cómoda y baño compartido dividido para que dos personas lo usen a la vez.'},
+ {id:'medidas',t:'Medidas que hacen cómoda una casa',c:'Medidas',d:'0:18',p:'Cotas que conviene respetar: paso de 80 cm junto a la cama, mesilla de 40 cm y alturas cómodas en salón y baño.'},
+ {id:'cocina-almacenaje',t:'Cocina pequeña que da más de sí',c:'Cocina',d:'1:14',p:'Puerta corredera de cristal, despensa extraíble, cesta de fruta oculta bajo la encimera, canastas abatibles y almacenaje aprovechado alrededor de la nevera.'},
+ {id:'cocina-isla',t:'Abrir la cocina con barra',c:'Reforma',d:'0:44',p:'De pared cerrada a cocina abierta al salón: estructura metálica, barra con taburetes y estanterías bajo la encimera.'},
+ {id:'plano-tour',t:'Así enseñamos tu piso en venta',c:'Vender',d:'0:39',p:'Recorrido estancia a estancia sobre el plano, para que el comprador entienda la casa antes de visitarla.'}
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+let favs=[];try{favs=JSON.parse(localStorage.getItem('favs')||'[]')}catch(e){}
+const saveFavs=()=>{try{localStorage.setItem('favs',JSON.stringify(favs))}catch(e){}};
+let cat='Todas',cur=0;
+const cats=['Todas',...new Set(V.map(v=>v.c)),'Mis favoritas'];
+const pic=id=>'v/'+id+'.jpg';
+$('#shelf').innerHTML=V.map((v,i)=>`<button class="phone" data-open="${i}" aria-label="Ver ${esc(v.t)}"><img src="${pic(v.id)}" alt="" loading="lazy"><span>${esc(v.t)}</span></button>`).join('');
+const drawBar=()=>{$('#bar').innerHTML=cats.map(c=>`<button class="chip" data-cat="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}${c==='Mis favoritas'&&favs.length?' ('+favs.length+')':''}</button>`).join('')+`<span class="count" id="count"></span>`};
+const list=()=>cat==='Todas'?V:cat==='Mis favoritas'?V.filter(v=>favs.includes(v.id)):V.filter(v=>v.c===cat);
+const draw=()=>{
+ drawBar();const L=list();
+ $('#count').textContent=L.length+(L.length===1?' vídeo':' vídeos');
+ $('#grid').innerHTML=L.length?L.map(v=>{const i=V.indexOf(v),f=favs.includes(v.id);return `<article class="card">
+  <button class="thumb" data-open="${i}" aria-label="Reproducir ${esc(v.t)}"><img src="${pic(v.id)}" alt="" loading="lazy"><span class="play"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M0 0l14 8-14 8z" fill="#0f1b29"/></svg></span></button>
+  <div class="body"><span class="tag">${esc(v.c)}</span><h3>${esc(v.t)}</h3><p>${esc(v.p)}</p>
+  <div class="row"><button class="btn" data-open="${i}">Ver vídeo</button><button class="fav" data-fav="${v.id}" aria-pressed="${f}" aria-label="Guardar en favoritas">${f?'♥':'♡'}</button><span class="dur">${v.d}</span></div></div></article>`}).join(''):`<div class="empty">Aún no has guardado ninguna idea. Pulsa ♡ en las que te gusten y aparecerán aquí.</div>`;
+ const n=V.filter(v=>favs.includes(v.id)).map(v=>v.t);
+ $('#favline').textContent=n.length?'Ideas que te gustaron: '+n.join(', '):'';
+};
+const open=i=>{cur=(i+V.length)%V.length;const v=V[cur];$('#mt').textContent=v.t;$('#mp').textContent=v.p;const vd=$('#vid');vd.poster=pic(v.id);vd.src='v/'+v.id+'.mp4';$('#modal').classList.add('on');vd.play().catch(()=>{});$('#close').focus()};
+const close=()=>{const vd=$('#vid');vd.pause();vd.removeAttribute('src');vd.load();$('#modal').classList.remove('on')};
+document.addEventListener('click',e=>{
+ const o=e.target.closest('[data-open]');if(o){open(+o.dataset.open);return}
+ const c=e.target.closest('[data-cat]');if(c){cat=c.dataset.cat;draw();return}
+ const f=e.target.closest('[data-fav]');if(f){const id=f.dataset.fav;favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];saveFavs();draw()}
+});
+$('#close').onclick=close;$('#prev').onclick=()=>open(cur-1);$('#next').onclick=()=>open(cur+1);
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')close()});
+document.addEventListener('keydown',e=>{if(!$('#modal').classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')open(cur+1);if(e.key==='ArrowLeft')open(cur-1)});
+$('#form').addEventListener('submit',async e=>{e.preventDefault();
+ const n=V.filter(v=>favs.includes(v.id)).map(v=>v.t);
+ const txt=`Hola, soy ${$('#nom').value.trim()||'—'}. ${$('#idea').value.trim()}${n.length?'\nMe gustaron estas ideas: '+n.join(', ')+'.':''}`;
+ try{await navigator.clipboard.writeText(txt);$('#msg').textContent='Consulta copiada. Llámanos o pégala en tu mensaje al 672 77 57 21.'}catch(err){$('#msg').textContent='No se pudo copiar. Llámanos al 672 77 57 21 y nos lo cuentas.'}
+});
+draw();
+if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+}
+</script>
+</body>
+</html>
